@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={The Holroyd--Talbot bound for spiders with equal arm lengths},
+pdfauthor={thriller1982}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\coef}[1]{[x^{#1}]}
+\title{The Holroyd--Talbot bound for spiders with equal arm lengths}
+\author{thriller1982\\
+\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(T_{m,\ell}\) be the tree formed by identifying one endpoint of each of \(m\)
+paths of edge length \(\ell\). We prove that, throughout the full non-strict
+Holroyd--Talbot range, a star of independent \(r\)-sets at any leaf
+is a largest intersecting family. We find the exact range and the
+leaf-star count. The proof uses a common weighted projection in the two
+centre states, complements of paired endpoint traces, and a separate
+counting exchange at length eight, where one of the two states cannot
+always be handled on its own. The argument applies to uniform arms,
+not to spiders with arbitrary arm lengths.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Holroyd--Talbot conjecture; Erd\H{o}s--Ko--Rado
+theorem; spiders; weighted compression; independent sets.\\
+\textbf{MSC 2020.} 05D05 (primary); 05C69, 05C05 (secondary).
+
+\paragraph{Statement.}
+Write \(\ind_r(G)\) for the independent \(r\)-sets of \(G\) and
+\(\ind_r(G;v)\) for those containing \(v\). Let \(\mu(G)\) be the minimum
+cardinality of a maximal independent set, not the independence number.
+An intersecting family has nonempty intersection between any two members;
+we include the self-pair convention, immaterial on positive ranks.
+
+\begin{theorem}\label{t:main}
+Let \(m,\ell\ge1\). If \(1\le r\le\lfloor\mu(T_{m,\ell})/2\rfloor\), then for every
+intersecting \(\F\subseteq\ind_r(T_{m,\ell})\) and every leaf \(z\),
+\[
+|\F|\le |\ind_r(T_{m,\ell};z)|
+=\max_{v\in V(T_{m,\ell})}|\ind_r(T_{m,\ell};v)|.
+\]
+\end{theorem}
+
+Take \(P_s(x)\) to be the independent-set polynomial of the path on \(s\)
+\emph{vertices}, with \(P_0=1\); a coefficient of negative degree is zero.
+The number in the theorem, at an arm endpoint \(z\) and for \(\ell\ge2\), is
+\begin{equation}\label{e:star}
+ \coef{r-1}P_{\ell-2}P_\ell^{m-1}
+ +\coef{r-2}P_{\max(0,\ell-3)}P_{\ell-1}^{m-1}.
+\end{equation}
+The terms count sets excluding and including the centre \(o\), respectively.
+In the first case, remove \(z\) and its neighbour from its arm; in the second
+case, also remove all the first arm vertices adjacent to \(o\). If \(m=1\),
+the centre is another leaf and reversal of the path interchanges the ends.
+The interval at \(\ell=1\) is empty. The theorem does not assert uniqueness
+of the extremizers when \(2r<\mu\).
+
+\paragraph{Prior results and scope.}
+Holroyd and Talbot~\cite{HT} posed the non-strict bound for all graphs.
+Feghali, Johnson and Thomas~\cite{FJT} proved a stronger depth-two result
+and treated elongated claws with a leaf adjacent to the centre under a
+leaf-count bound. Hurlbert and Kamat~\cite{HK} located maximum vertex
+stars of spiders at leaves; that theorem compares stars, not arbitrary
+intersecting families. Frankl and Hurlbert~\cite{FH} proved the bound for
+spiders on \(N\) vertices in the sufficient range
+\(r\le\sqrt{N\ln 2}-(\ln 2)/2\). The rank bound here can be linear in
+\(N\) for any fixed \(\ell\ge2\). The uniform depth-three, depth-four and
+depth-five slices already appeared in our earlier work
+\cite{D3,D4,D5}; the mixed three/four-edge result~\cite{M34} has a different
+scope. Nagy's paired-endpoint result~\cite{Nagy}, improving
+Fuentes and Kamat~\cite{FK}, gives the exact fixed-layer inequality used
+below. We give a self-contained circle proof and use it in a different
+weighted setting. Hurlbert's survey~\cite{HS}, Problem~1(d), asks about the
+full spider class and, separately, about a comparison with unions of equal
+paths. We do not settle either the unrestricted spider question or the
+proposed rankwise equivalence. In the public sources checked through
+9 December 2026 no result covering the joint range in
+Theorem~\ref{t:main} was found; this is a search boundary, not a claim of
+absolute priority.
+
+\section{The conjectured rank interval}\label{s:rank}
+Maximal independent sets are precisely the independent dominating sets.
+The minimum independent domination number of a path on \(s\) vertices is
+\(\lceil s/3\rceil\): a vertex can dominate at most three vertices,
+and the middles of successive triples, followed when needed by the last
+vertex of a terminal block of size one or two, form an independent
+dominating set. If the first vertex is required, the minimum is
+\(1+\lceil \max(0,s-2)/3\rceil\), by deleting that vertex and its neighbour.
+
+A set containing \(o\) must independently dominate the remaining
+\(\ell-1\) vertices of each arm. Without \(o\), every arm must be dominated,
+and some arm must contain its first vertex so that \(o\) is dominated.
+Forcing that first vertex costs a further point exactly if \(3\mid\ell\).
+Consequently,
+\begin{equation}\label{e:mu}
+\begin{split}
+ \mu(T_{m,\ell})&=\min\left\{1+m\left\lceil(\ell-1)/3\right\rceil,\ 
+       m\left\lceil\ell/3\right\rceil+\mathbf1_{3\mid\ell}\right\},\\
+ \mu(T_{m,3t})&=\mu(T_{m,3t+1})=mt+1,\qquad
+ \mu(T_{m,3t+2})=m(t+1),
+\end{split}
+\end{equation}
+where the lengths must be positive. The case \(r=1\) is immediate,
+so we work with \(\ell,r\ge2\) in the remaining spider proof.
+
+\section{Weighted projections and label erasure}\label{s:erase}
+For a finite set of objects and projection \(\pi\) to sets of labels,
+give the trace \(P\) weight \(W(P)=|\{A:\pi(A)=P\}|\). Work only with
+positive-weight traces. An erasure deletes a specified label \(y\) from
+each trace, merging the resulting fibres and adding their weights.
+
+A single-label compression \(y\to a\) replaces an eligible trace \(P\)
+containing \(y\) but not \(a\) by \(P-y+a\) if the latter trace was not
+already in the family. Here \(P-y+a=(P\setminus\{y\})\cup\{a\}\).
+If every such move is valid and does not decrease its weight, this
+compression preserves size and does not decrease total weight.
+It preserves intersection: two moved traces share \(a\); an unchanged
+trace \(R\) disjoint from a moved image must originally meet \(P\) only
+at \(y\) and must lack \(a\). Not moving \(R\) means its image \(R-y+a\)
+was already present, disjoint from \(P\), a contradiction.
+
+Choose an intersecting family \(\HH\) of maximum weight, minimizing the
+number of traces containing \(y\) subject to that maximum. It is
+\emph{stable} for \(y\to a\), meaning every eligible trace has its
+image in the family. It cannot contain \(\{y\}\), for otherwise
+\(\{a\}\) would also occur. Connect two traces in \(\HH\) when their
+intersection is exactly \(\{y\}\). Every edge joins traces of opposite
+colours according to whether they contain \(a\): both cannot contain
+\(a\), and if both lacked \(a\), stability would create a disjoint pair.
+
+In any component containing an edge choose the side \(X\) of at least as
+much weight as the other side \(Y\). To remove the conflict it suffices to
+construct at least \(W(X)=\sum_{P\in X}W(P)\) different new objects
+with traces \(S\) satisfying, for some \(P\in X\) and some neighbour \(R\in Y\),
+\begin{equation}\label{e:exchange}
+ y\notin S,\qquad P\setminus\{y\}\subseteq S,\qquad S\cap R=\varnothing.
+\end{equation}
+These traces are fresh, because they miss a member of the old family.
+Delete \(Y\) and insert the different new traces. The old \(X\) traces
+meet off \(y\) within the same side, including each trace with itself,
+so the new traces meet each other. A retained trace containing \(y\)
+cannot have an edge to its new trace's source \(P\), and a retained
+trace not containing \(y\) meets \(P\) off \(y\) already. Thus the
+modified family is intersecting, with weight at least that of \(\HH\)
+and fewer traces containing \(y\), a contradiction.
+Hence if this construction is available there are no conflict edges
+and one may erase \(y\) without decreasing the attainable weight.
+Throughout, one can count the different new objects by assigning
+nonnegative mass to transformations: it suffices that each source sends
+at least one unit of mass and each destination receives at most one.
+
+\section{Circle bounds and endpoint completion weights}\label{s:pairs}
+For a cyclic order on \(N\) positions, at most \(h\) of the length-\(h\)
+intervals can be pairwise intersecting when \(1\le h\le N/2\).
+Use one chosen interval starting at position \(0\) as reference.
+Other admissible starts are \(1,\ldots,h-1\) and \(-(h-1),\ldots,-1\);
+for each \(1\le j<h\), at most one of \(j\) and \(j-h\) occurs.
+By applying a uniformly random permutation to the circle, the fraction
+of an intersecting family in the \(h\)-set layer is at most \(h/N\).
+
+On \(m\) endpoint pairs, let \(\Omega_{d,s}\) be the traces choosing
+\(d\) full pairs and one endpoint each from \(s\) other pairs, and put
+\(k=2d+s\). For \(1\le k\le m\), an intersecting subfamily occupies a
+fraction at most \(k/(2m)\). This is Nagy's matching-layer result
+\cite[Theorem~4]{Nagy}. The fixed-endpoint star has precisely this
+fraction by pair permutations and flips. Here is a circle derivation.
+For \(k=2h\), put \(m\) two-position cells on a circle, with slots
+\(+_i,-_i\), and let the actual pairs be \((+_i,-_{i+s/2})\)
+with indices modulo \(m\). A window of \(h\) whole cells has \(2h\)
+positions and \(h-s/2=d\) full pairs; \(s/2\le h\) and \(m-s/2\ge h\)
+exclude extra wraparound pairs. At most \(h\) windows intersect.
+For odd \(k\), on a circle of \(2m\) single positions pair each even
+\(i\) with the odd \(i+s\), modulo \(2m\). A window of length \(k\)
+contains a full pair for each even start among its first \(k-s=2d\)
+positions, with no extra wraparound because \(2m-s\ge k\).
+At most \(k\) windows intersect. In each construction, random
+permutations of the pairs and independent flips make every window
+uniform in its layer; expectation gives \(k/(2m)\). For \(k=0\) the
+intersecting fraction is zero.
+
+In the forest \(mP_n\) (notation here means \(m\) paths each on \(n\)
+vertices), \(n\ge4\), the rank-\(q\) weight of a fixed endpoint trace in
+\(\Omega_{d,s}\), with \(e=m-d-s\), is
+\begin{equation}\label{e:weights}
+ w_{n,q}(d,s)=\coef{q-k}P_{n-2}^{e}P_{n-3}^{s}P_{n-4}^{d}.
+\end{equation}
+Indeed, after fixing the endpoints, a path component leaves \(n-2\),
+\(n-3\) or \(n-4\) consecutive available internal vertices according as
+zero, one or both endpoints are fixed. If \(q\le m\), every positive
+layer is covered by the circle bound.
+For \(q>m\), use the following sufficient condition for every low layer
+\(k<m\) whose complementary layer can have positive weight:
+\begin{equation}\label{e:budget}
+ 2m-k\le q \quad\Longrightarrow\quad
+ m(n-2)-k\ge4(q-k)-3.
+\end{equation}
+Complementation swaps \(d,e\), leaves \(s\) unchanged, and exchanges ranks
+\(k,2m-k\). The high-layer completion graph embeds into the low-layer graph,
+by lengthening \(e-d\) components from \(n-4\) to \(n-2\) vertices.
+The latter graph has \(N=m(n-2)-k\) vertices and maximum degree at most two.
+Each independent \(j\)-set can be extended in at least \(N-3j\) ways,
+and each independent \((j+1)\)-set is counted \(j+1\) times by deletions.
+Hence the counts do not decrease from rank \(j\) to \(j+1\) when
+\(N\ge4j+1\). Condition~\eqref{e:budget} compares the weight at rank
+\(q-(2m-k)\) in the embedded graph with that at rank \(q-k\) in the larger
+one, showing that the low weight \(w\) is at least the high weight \(w'\).
+If \(2m-k>q\), the high weight is zero.
+
+Write \(f,g\) for the occupied fractions in these two layers, of common
+size \(M\). Complements cannot both belong to the family, so \(f+g\le1\),
+while \(f\le k/(2m)\). It follows that
+\[
+ M(wf+w'g)\le M\left(w'+(w-w')\frac{k}{2m}\right),
+\]
+the contribution to the star at a specified endpoint from those two
+layers. Use the circle bound alone at \(k=m\). This proves the full
+weighted endpoint bound under \eqref{e:budget}, or when \(q\le m\).
+
+\section{Erasing interior labels in a path forest}\label{s:forest}
+In each component of \(mP_n\) number the vertices \(1,\ldots,n\).
+First stabilize a given intersecting family under the compressions
+\(2\to1\) and \(n-1\to n\) in every component. They are valid because the
+target endpoint has only the source as neighbour; termination follows
+from increasing the total number of selected endpoints. The labels
+\(2,n-1\) may then be erased: if two traces were disjoint, move every
+shared erased vertex from one preimage to its endpoint. The other
+preimage contains the moved vertex and hence omits its endpoint.
+Stability at each step would give a disjoint pair of original sets.
+
+For \(n=4\) this leaves just the endpoints. For \(n\ge5\), process the
+remaining internal labels from left to right on each path. For a trace
+containing \(y=j\) but missing \(a=1\), define an injection of completions
+towards the trace \(P-y+a\). Delete \(j\), shift selected positions in
+\([2,j-2]\) one to the right, and add \(1\). Keep the selection of \(n-1\)
+and of all untouched vertices. The shifted positions lie in
+\([3,j-1]\); they are not adjacent to \(1\) or any untouched selected
+vertex (\(j\le n-2\)). Thus the new completion is independent and
+the transformation is reversible on its image. The visible trace changes
+only at \(a,y\).
+\[
+ \underbrace{1}_{\text{add}}\quad
+ \underbrace{[2,j-2]\longrightarrow[3,j-1]}_{\text{move selections one step}}\quad
+ \underbrace{j}_{\text{delete}}\quad \cdots \quad n.
+\]
+To implement \eqref{e:exchange}, for each completion \(A\) of a heavy-side
+trace \(P\) choose a bad-edge neighbour \(R\). Delete \(y\) and add a point \(v\)
+outside the closed neighbourhood of the remaining \(q-1\) points,
+outside \(\{y\}\), and outside \(R\setminus\{y\}\). There are at least
+\(mn-3(q-1)-1-(q-1)=mn-4q+3\) choices. A destination has at most \(q\)
+preimages with a marked added point, since removing that point and
+adding \(y\) recovers the source. If \(mn\ge5q-3\), this supplies
+enough new objects. Repeat until only the endpoints remain and
+apply Section~\ref{s:pairs}.
+
+\begin{corollary}\label{c:forest}
+In \(mP_n\), \(n\ge4\), an intersecting family of independent \(q\)-sets
+is bounded by the star at any specified endpoint if \(n=4\) or
+\(mn\ge5q-3\), and if either \(q\le m\) or \eqref{e:budget} holds.
+\end{corollary}
+
+For context, \(\mu(mP_n)=m\lceil n/3\rceil\). The corollary covers its full
+Holroyd--Talbot interval for \(n=4,5,6\) and \(n\ge8\): for \(n\ge8\) use
+\(2n\ge5\lceil n/3\rceil\) and \(n-2\ge2\lceil n/3\rceil\), and for
+\(n=5,6\) use \(q\le m\). The \(mP_3\) case is known~\cite{FHK};
+our earlier depth-five work included the \(mP_5\) case~\cite{D5}.
+The stated argument for \(mP_7\) is conditional at high ranks:
+\(m=8,q=12\) is within the Holroyd--Talbot interval but fails
+\(mn\ge5q-3\). The two-state argument below is not a result about all
+such single-state \(mP_7\) forests.
+
+\section{A common spider projection and centre erasure}\label{s:centre}
+On arm \(i\) write its noncentral vertices as \(x_{i,1},\ldots,x_{i,\ell}=z_i\).
+When \(\ell\ge3\), write \(a_i=x_{i,1}\) and \(b_i=x_{i,2}\).
+If \(\ell\ge4\), first stabilize the family under moves
+\(x_{i,\ell-1}\to z_i\), and then erase the preleaf labels by the same
+argument as in Section~\ref{s:forest}. No initial erasure is required
+for \(\ell=3\).
+
+For each \(i\), compress \(b_i\to a_i\) only among sets omitting \(o\);
+the move is valid since \(a_i\) then has only \(b_i\) as a neighbour.
+Erase \(b_i\) in the \(o\)-absent traces, but rename the actual \(b_i\)
+as \(a_i\) in the \(o\)-present traces. The resulting traces remain
+intersecting. Two centre-present sets share \(o\), and two moved sets
+share \(a_i\). If some other pair of images were disjoint, their source
+traces could only have met in \(b_i\). At least one centre-absent source
+retained its \(b_i\): a moved centre-absent source and a centre-present
+source containing \(b_i\) would both have label \(a_i\) afterwards.
+The retained source's \(b_i\to a_i\) image was already in the old
+family, disjoint from the other source (which had \(b_i\) and lacked
+\(a_i\)). This is a contradiction.
+
+After this step on all arms the labels are \(o\), \(a_i,z_i\) on each
+arm, and also \(x_{i,3},\ldots,x_{i,\ell-2}\) if \(\ell\ge5\).
+For \(o\)-absent sets \(a_i\) labels the actual first point; for
+\(o\)-present sets it labels the actual second point.
+In both states \(z_i\) labels the same leaf. Distinct projected
+traces receive their full completion weights. The weight of the family
+of traces is at least the number of original sets.
+\[
+\begin{array}{c|c|c|c}
+\text{centre state} & \text{label }a_i & \text{label }z_i
+  & \text{noncentral available path before fixing labels}\\ \hline
+o\notin A & x_{i,1} & x_{i,\ell} & x_{i,1},\ldots,x_{i,\ell}\\
+o\in A & x_{i,2} & x_{i,\ell} & x_{i,2},\ldots,x_{i,\ell}
+\end{array}
+\]
+
+Suppose \(\ell\ge5\). For an \(o\)-present trace lacking \(a_i\),
+delete \(o\), replace every selected actual \(b_j\) by \(a_j\), and
+add actual \(a_i\). This is legal: the neighbours of any newly selected
+first point are \(o\) and its second point, neither of which remains.
+The noncentral labels other than the newly added \(a_i\) are
+unchanged. This is a completion injection, so the extremal family
+minimizing occurrences of \(o\) is stable for every \(o\to a_i\).
+
+If two traces meet only at \(o\), they must jointly contain all \(a_i\),
+since one could replace \(o\) with any common missing \(a_i\) and
+get a disjoint pair. Choose a fixed \(a_i\) to colour these bad edges.
+For a completion \(A\) of a heavy-side trace, delete \(o\) and replace
+each selected actual \(b_j\) by \(a_j\). The result is a centre-absent
+independent set of size \(r-1\) with all old noncentral labels.
+In the \(m\) paths of length \(\ell\) in vertices, add a point
+whose label avoids the bad neighbour apart from \(o\).
+Each forbidden label excludes at most one vertex in this state, so
+there are at least \(m\ell-4(r-1)\) choices. For each destination the
+added point can be marked in \(r\) ways, and deleting it and reversing the
+substitution recovers the source. We have
+\begin{equation}\label{e:centre}
+ m\ell\ge5r-3\qquad(\ell\ge5).
+\end{equation}
+For \(\ell=5,6,7,8\), \eqref{e:mu} gives respectively
+\(r\le m,m,m,\lfloor3m/2\rfloor\).
+For \(\ell\ge9\) put \(n=\ell-1\ge8\); then
+\(2r\le1+m\lceil n/3\rceil\) and \(2n\ge5\lceil n/3\rceil\).
+The latter holds directly for \(n=8,9\), and follows from
+\(\lceil n/3\rceil\le(n+2)/3\) for \(n\ge10\).
+This gives \eqref{e:centre} and enough new objects for \eqref{e:exchange}.
+We may erase \(o\).
+
+\paragraph{Short arms.}
+At \(\ell=2\), stabilize first-point-to-leaf compressions and erase
+all first-point labels. Each centre-present trace already uniquely
+specifies its full completion, and replacing \(o\) by any missing
+leaf yields a centre-absent completion. Two centre-present traces
+jointly use at most \(2(r-1)<m\) leaves by \(2r\le m\). Stability then
+forces them to meet off \(o\).
+At \(\ell=3\), a centre-present trace also has one completion; replacing
+\(o\) by any missing endpoint label gives an independent centre-absent
+set. The two traces use at most \(2(r-1)<2m\) endpoints because \(r\le m\).
+At \(\ell=4\), possible completions of an \(o\)-present trace use
+additional preleaf points only in arms with no endpoint label.
+After removing \(o\), move a labelled actual second point to the first
+point. For every previously unlabelled arm, designate one of the
+actual second and third points to implement the old preleaf choice;
+if a new endpoint label is inserted there, it forbids only one of
+these points. Thus replacing \(o\) by any missing endpoint label
+injects completions into the centre-absent state and does not
+decrease weight. Again \(r\le m\) ensures a common unused endpoint
+label. This proves centre erasure for all the short lengths.
+
+After centre erasure the intersecting family \(\K\) of nonempty traces
+satisfies
+\begin{equation}\label{e:trace}
+ |\F|\le\sum_{P\in\K}\bigl(W_0(P)+W_1(P)\bigr),
+\end{equation}
+where \(W_0,W_1\) denote centre-absent and centre-present completions.
+For \(\ell=2\) the only remaining labels are leaves; each fixed leaf
+trace size is a layer of constant weight, with size at most \(m/2\).
+Use the ordinary circle bound. For \(\ell=3,4\), only endpoint pairs
+remain and weights are constant in each paired layer, by symmetry
+within each centre state. At \(\ell=3\) the centre-present residual arm
+has two vertices and choosing both endpoints has zero weight.
+Positive trace size is at most \(r\le m\), so use the paired circle
+bound. All these estimates give the star for the same specified \(z_i\)
+in both states.
+
+\section{Long arms and the length-eight exception}\label{s:eight}
+For \(\ell\ge5\) and \(\ell\ne8\), take all completions of each of the two
+states independently. Within a fixed state a shared label denotes the
+same vertex, so the completion families are intersecting in the forests
+\(mP_\ell\) at rank \(r\) and \(mP_{\ell-1}\) at rank \(r-1\), respectively.
+For the former the path-erasure bound holds by \eqref{e:centre}.
+For the latter, \(\ell=5\) gives four-vertex components; \(\ell=6,7\)
+gives \(m(\ell-1)\ge5(r-1)-3\) by \(r\le m\); and \(\ell\ge9\) gives
+\(m(\ell-1)\ge5r-5/2\) by the preceding calculation.
+The endpoint budget is checked below. Thus Corollary~\ref{c:forest}
+applies in both states.
+
+\paragraph{Length eight.}
+At \(\ell=8\) we have \(2r\le3m\). The seven-vertex forest in the
+centre-present state does not always meet the bound for separate path
+erasure. We instead work with combined weight \(W_0+W_1\) on \(\K\).
+On each arm erase \(y=x_{i,j}\) for \(j=3,4,5,6\) in that order.
+First, a move from \(y\) towards label \(a_i\) does not lose weight.
+In the absent state shift the selected part of \([2,j-2]\) one to the
+right and insert \(x_{i,1}\); in the present state shift the selected
+part of \([3,j-2]\) one to the right and insert \(x_{i,2}\).
+Empty intervals are permitted. These are valid completion injections
+as before: the shifted points stay at distance at least two from
+the new endpoint and the only previously erased point on the right,
+\(x_{i,7}\). The image trace is the same in both centre states.
+
+Use the heavy side of a bad-edge component for \(y\) as in
+Section~\ref{s:erase} and, for each source trace, fix a bad neighbour \(R\).
+Newly added vertices must be different from \(y\), legal, and
+must not obtain a label of \(R\setminus\{y\}\) in their destination state.
+That last requirement forbids at most \(r-1\) vertices. The three
+types of transformations below all satisfy \eqref{e:exchange}.
+\begin{enumerate}
+\item \textit{Absent to absent.} Delete \(y\) and add one point.
+There are at least \(8m-4r+3\) choices. A target has at most \(r\)
+marked preimages of this kind. Give each move mass \(3/(4r)\).
+\item \textit{Present to present.} Keep \(o\), delete \(y\), and add one
+point. The seven-vertex forest has \(r-2\) selected noncentral
+points after deletion; there are at least \(7m-4r+6\) choices.
+A target has at most \(r-1\) marked preimages of this kind.
+Give each move mass \(1/(r-1)\).
+\item \textit{Present to absent.} Delete \(o,y\), move all selected actual
+second points to the first points, and add two distinct nonadjacent
+points. The substitution preserves all remaining labels.
+The candidate pool has size \(p\ge8m-4r+6\), so at least
+\(\binom p2-p\) unordered pairs are nonadjacent, since the candidate
+graph has maximum degree two. A destination and its marked two
+added points uniquely recover the source after reversing the
+substitution. Thus there are at most \(\binom r2\) marked preimages
+of this kind per target. Give each move mass \(1/(4\binom r2)\).
+\end{enumerate}
+For each row, subtract closed neighbourhoods of the remaining points,
+the erased point, and the forbidden labels from the available vertex count.
+Every absent target receives at most \(3/4+1/4=1\), and every present
+target receives at most \(1\). An absent source sends at least
+\(3(8m-4r+3)/(4r)\ge1\) because \(m\ge2r/3\).
+A present source sends at least
+\[
+ \frac{7m-4r+6}{r-1}+\frac{p(p-3)}{4r(r-1)}
+ \ \ge\ \frac{2}{3}+\frac{4}{9}>1,
+\]
+using \(7m-4r+6\ge2r/3+6\), \(p\ge4r/3+6\), and \(r\ge2\).
+This supplies at least as many new objects as sources, allowing
+erasure of \(y\). Iterate to retain just the endpoint pairs.
+In the two states the final weights are \eqref{e:weights}
+with \((n,q)=(8,r)\) and \((7,r-1)\).
+
+\paragraph{Endpoint budget and conclusion.}
+For each \((n,q)=(\ell,r),(\ell-1,r-1)\) when \(\ell\ge5\),
+the conclusion for \(q\le m\) needs no additional budget.
+If \(n\ge8\), \eqref{e:mu} gives \(4q\le2m\lceil n/3\rceil+2\),
+and \(n-2\ge2\lceil n/3\rceil\) by checking \(8,9\) and using
+\(\lceil n/3\rceil\le(n+2)/3\) for \(n\ge10\).
+The left minus right side in \eqref{e:budget} is therefore at least
+\(3k+1\). The only possible case with \(n\le7\) and \(q>m\) is the
+centre-present half of length eight: \(n=7\) and \(q=r-1\le3m/2-1\).
+If \(2m-k\le q\), then \(k\ge2m-q\), and the difference is
+\(5m+3k-4q+3\ge11m-7q+3>0\). This completes the budget check.
+
+Apply the paired endpoint bound in both states, always using the
+label of the same specified leaf. The two resulting bounds count
+exactly its star split by centre state, giving
+\eqref{e:star} and \eqref{e:trace}. Finally every vertex star is itself
+intersecting, so the leaf star also has maximum size among vertex
+stars. This proves Theorem~\ref{t:main}. \(\square\)
+
+\paragraph{Acknowledgments, disclosure and licenses.}
+AI assistance was used while exploring the argument, preparing the
+manuscript, and developing the formal verification. The manuscript
+provides a self-contained mathematical argument. The scope of any
+Lean claim is the audited declarations and the assumptions recorded
+in the separately supplied build report, not a check of the literature
+or of the manuscript's prose. The accompanying code is licensed under
+MIT; this manuscript and accompanying documentation are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{HT} F. Holroyd and J. Talbot.
+\newblock Graphs with the Erd\H{o}s--Ko--Rado property.
+\newblock \emph{Discrete Mathematics} 293 (2005), 165--176.
+\newblock \href{https://arxiv.org/abs/math/0307073}{arXiv:math/0307073}.
+\bibitem{FJT} C. Feghali, M. Johnson and D. Thomas.
+\newblock Erd\H{o}s--Ko--Rado theorems for a family of trees.
+\newblock \emph{Discrete Applied Mathematics} 236 (2018), 464--471.
+\newblock \href{https://arxiv.org/abs/1506.07741}{arXiv:1506.07741}.
+\bibitem{FHK} C. Feghali, G. Hurlbert and V. Kamat.
+\newblock An Erd\H{o}s--Ko--Rado theorem for unions of length 2 paths.
+\newblock \emph{Discrete Mathematics} 343 (2020), 112121.
+\newblock \href{https://doi.org/10.1016/j.disc.2020.112121}{DOI}.
+\bibitem{HK} G. Hurlbert and V. Kamat.
+\newblock On intersecting families of independent sets in trees.
+\newblock \emph{Discrete Applied Mathematics} 321 (2022), 4--9.
+\newblock \href{https://doi.org/10.1016/j.dam.2022.06.028}{DOI}.
+\bibitem{FH} P. Frankl and G. Hurlbert.
+\newblock On the Holroyd--Talbot conjecture for sparse graphs.
+\newblock \emph{Discrete Mathematics} 347 (2024), 113742.
+\newblock \href{https://doi.org/10.1016/j.disc.2023.113742}{DOI}.
+\bibitem{FK} M. M. Fuentes and V. Kamat.
+\newblock On intersecting families of subgraphs of perfect matchings.
+\newblock \href{https://arxiv.org/abs/2407.12289}{arXiv:2407.12289}.
+\bibitem{Nagy} D. T. Nagy.
+\newblock An Erd\H{o}s--Ko--Rado type theorem for subgraphs of perfect matchings.
+\newblock \href{https://arxiv.org/abs/2407.17455}{arXiv:2407.17455}.
+\bibitem{HS} G. Hurlbert.
+\newblock A survey of the Holroyd--Talbot conjecture.
+\newblock \href{https://arxiv.org/abs/2501.16144v4}{arXiv:2501.16144v4}, 2026.
+\bibitem{D3} thriller1982.
+\newblock The Holroyd--Talbot conjecture for depth-three uniform spiders.
+\newblock Zenodo, \href{https://doi.org/10.5281/zenodo.24973987}{DOI}.
+\bibitem{D4} thriller1982.
+\newblock The Holroyd--Talbot conjecture for depth-four uniform spiders.
+\newblock Zenodo, \href{https://doi.org/10.5281/zenodo.24979257}{DOI}.
+\bibitem{M34} thriller1982.
+\newblock The Holroyd--Talbot bound for spiders with three- and four-edge arms.
+\newblock Zenodo, \href{https://doi.org/10.5281/zenodo.24989041}{DOI}.
+\bibitem{D5} thriller1982.
+\newblock The Holroyd--Talbot star bound for depth-five uniform spiders.
+\newblock Zenodo, \href{https://doi.org/10.5281/zenodo.24989498}{DOI}.
+\end{thebibliography}
+\endgroup
+\end{document}

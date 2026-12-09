@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the version you used."
+title: "The Holroyd–Talbot bound for spiders with equal arm lengths"
+type: software
+authors:
+  - family-names: "thriller1982"
+    orcid: "https://orcid.org/0009-0005-9968-512X"
+version: 1.0.0
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Holroyd–Talbot conjecture
+  - Erdős–Ko–Rado property
+  - uniform-arm spider
+  - intersecting independent sets
+  - Lean formalization

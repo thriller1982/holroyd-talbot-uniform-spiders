@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
 /- Finite shift and weight lemmas adapted from holroyd-talbot-depth5 (MIT), thriller1982. -/
-import Paired.Enumeration
+public import Paired.Enumeration
+
+@[expose] public section
 
 namespace Uniform.Erasure
 open PairSeat

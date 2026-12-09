@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.TraceFibre
-import Uniform.PairedEndpoint
+public import Uniform.TraceFibre
+public import Uniform.PairedEndpoint
+
+@[expose] public section
 
 namespace Uniform.SpiderForest
 open PairSeat

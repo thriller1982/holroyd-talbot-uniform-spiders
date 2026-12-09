@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.Arithmetic
-import Uniform.Rank
+public import Uniform.Arithmetic
+public import Uniform.Rank
+
+@[expose] public section
 
 namespace Uniform.ForestBudgets
 

@@ -1,7 +1,11 @@
+module
+
 /- Paired-seat lemmas adapted from holroyd-talbot-depth3 (MIT), thriller1982.
    These auxiliary labels are not vertices of the depth-four spider. -/
-import Paired.Enumeration
-import Paired.PairedCircle
+public import Paired.Enumeration
+public import Paired.PairedCircle
+
+@[expose] public section
 
 namespace PairSeat
 namespace Circle

@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "The Holroyd–Talbot star bound for spiders with equal arm lengths"
+  description: "Spiders with arbitrarily many equal arms of any positive edge length, at the complete non-strict rank interval, for every leaf."
+  authors:
+    - name: "thriller1982"
+      github: "thriller1982"
+      orcid: "0009-0005-9968-512X"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "thriller1982"
+      github: "thriller1982"
+      orcid: "0009-0005-9968-512X"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C69", "05C05"]
+sources:
+  - title: "The Holroyd–Talbot star bound for spiders with equal arm lengths"
+    authors: ["thriller1982"]
+    type: "original-proof"
+    relationship: "other"
+    location: "https://doi.org/10.5281/zenodo.24990006"
+    note: "The original proof for this uniform-arm subclass, without a claim about unequal arms."
+  - title: "Graphs with the Erdős–Ko–Rado property"
+    authors: ["F. C. Holroyd", "J. Talbot"]
+    relationship: "background"
+    location: "https://arxiv.org/abs/math/0307073"
+  - title: "An Erdős–Ko–Rado type theorem for subgraphs of perfect matchings"
+    authors: ["Dániel T. Nagy"]
+    relationship: "background"
+    location: "https://arxiv.org/abs/2407.17455"
+  - title: "On intersecting families of independent sets in trees"
+    authors: ["Glenn Hurlbert", "Vikram Kamat"]
+    relationship: "background"
+    location: "https://doi.org/10.1016/j.dam.2022.06.028"
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24979257"
+    relationship: "builds-on"
+    note: "Shared MIT paired-endpoint machinery and an earlier uniform-depth result."
+status:
+  scope: "All finite uniform-arm spiders with positive arm count and length; every rank from one through half the minimum size of a maximal independent set, rounded down, and every actual leaf."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI"
+      tool_setup: "AI-assisted exploration, formalization, and proof checking with Lean."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based; not tracked separately"
+        hardware: "Windows local verification and GitHub Actions preflight"
+      prompting_notes: "Preserve actual graph definitions, exact range and standard axioms only."
+  spend_usd: "not tracked separately"
+  notes: "AI assisted the proof design, formalization and audits; the public author approved the scope and publication."
+fidelity:
+  divergences: "Exact release statement and definitions; only toolchain compatibility, module boundaries and metadata differ."
+review:
+  status: "self-assessed"
+  reviewers: ["thriller1982"]
+  notes: "See the companion release for the local kernel, axiom and independent finite-instance checks. No external peer review claimed."
+alignment:
+  namespace: "Uniform"
+  statements:
+    - source: "Uniform-arm paper, main theorem"
+      lean: "Uniform.graph_holroydTalbot"
+      module: "Solution"
+      status: "proved"
+      note: "No weakened hypotheses or rank range; the result bounds the whole intersecting family by the exhaustive star at the specified leaf."
+acknowledgements: "Thanks to the cited authors, the Lean community and the developers of the public verification tools."

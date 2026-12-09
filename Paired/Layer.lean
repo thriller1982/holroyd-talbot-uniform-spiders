@@ -1,6 +1,10 @@
+module
+
 /- Paired-seat lemmas adapted from holroyd-talbot-depth3 (MIT), thriller1982.
    These auxiliary labels are not vertices of the depth-four spider. -/
-import Paired.Templates
+public import Paired.Templates
+
+@[expose] public section
 
 namespace PairSeat
 open Config
@@ -72,7 +76,7 @@ theorem nonzero_endpoints {A : Config m} (h : A.EndpointMeets A) :
   have hm : (i,side) ∈ select (pairIndices m) (fun p => (A.arm p.1).hasEnd p.2) :=
     mem_select.mpr ⟨mem_countingPair.mpr ⟨mem_indices i, Listing.bool.full side⟩, hi⟩
   cases he : (select (pairIndices m) (fun p => (A.arm p.1).hasEnd p.2)).length
-  · have hh := List.length_eq_zero.mp he
+  · have hh := PairSeat.list_nil_of_length_zero he
     rw [hh] at hm
     cases hm
   · omega
@@ -97,7 +101,7 @@ def layerListing (m : Nat) : Listing (Layer m) :=
 theorem profile_bound (A : Config m) (s : Shape) : Profile A s ≤ m := by
   unfold Profile
   rw [count_length]
-  exact Nat.le_trans (List.filter_sublist (indices m)).length_le (Nat.le_of_eq (length_indices m))
+  exact Nat.le_trans List.filter_sublist.length_le (Nat.le_of_eq (length_indices m))
 
 noncomputable def layer (A : Config m) : Layer m :=
   (A.centre, ⟨Profile A .double, Nat.lt_succ_of_le (profile_bound A _)⟩,

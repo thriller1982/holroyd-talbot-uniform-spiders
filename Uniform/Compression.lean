@@ -1,9 +1,13 @@
+module
+
 /-
 SPDX-License-Identifier: MIT
 Rank-preserving exchanges for the uniform-spider graph.
 -/
-import Uniform.Model
-import Uniform.Erasure
+public import Uniform.Model
+public import Uniform.Erasure
+
+@[expose] public section
 
 namespace Uniform
 open PairSeat

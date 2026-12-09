@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Paired.Enumeration
-import Uniform.Capacity
+public import Paired.Enumeration
+public import Uniform.Capacity
+
+@[expose] public section
 
 namespace Uniform.PathCounting
 open PairSeat

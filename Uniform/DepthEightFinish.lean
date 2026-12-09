@@ -1,10 +1,14 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.DepthEightProjection
-import Uniform.CentrePacking
-import Uniform.SpiderForest
-import Uniform.ForestBudgets
-import Uniform.DepthEightWeight
-import Uniform.Boundary
+public import Uniform.DepthEightProjection
+public import Uniform.CentrePacking
+public import Uniform.SpiderForest
+public import Uniform.ForestBudgets
+public import Uniform.DepthEightWeight
+public import Uniform.Boundary
+
+@[expose] public section
 
 namespace Uniform.DepthEightFinish
 

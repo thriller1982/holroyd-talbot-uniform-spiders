@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.DepthEight
+public import Uniform.DepthEight
+
+@[expose] public section
 
 namespace Uniform.DepthEightJoint
 

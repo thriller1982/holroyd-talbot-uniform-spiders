@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.DepthEightProjection
-import Uniform.PathCounting
+public import Uniform.DepthEightProjection
+public import Uniform.PathCounting
+
+@[expose] public section
 
 namespace Uniform.DepthEightWeight
 

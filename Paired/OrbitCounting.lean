@@ -1,6 +1,10 @@
+module
+
 /- Paired-seat lemmas adapted from holroyd-talbot-depth3 (MIT), thriller1982.
    These auxiliary labels are not vertices of the depth-four spider. -/
-import Paired.Layer
+public import Paired.Layer
+
+@[expose] public section
 
 namespace PairSeat
 open Config Circle
@@ -63,7 +67,7 @@ theorem orbit_sampling (A : Config m) (T : List τ) (f : τ → Config m) (k : N
   have hn : 0 < (Chart.listing m).items.length := by
     have hm := (Chart.listing m).full Chart.identity
     cases he : (Chart.listing m).items.length
-    · rw [List.length_eq_zero.mp he] at hm
+    · rw [PairSeat.list_nil_of_length_zero he] at hm
       cases hm
     · omega
   apply sample_bound (orbit_nodup A) hn (fun (g : Chart m) t => g.apply (f t))

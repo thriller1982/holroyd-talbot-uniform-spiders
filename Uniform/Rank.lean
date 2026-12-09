@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.Model
+public import Uniform.Model
+
+@[expose] public section
 
 namespace Uniform
 open PairSeat

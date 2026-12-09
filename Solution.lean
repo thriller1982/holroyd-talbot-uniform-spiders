@@ -1,7 +1,11 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.ShortArms
-import Uniform.DepthEightFinish
-import Uniform.LongBound
+public import Uniform.ShortArms
+public import Uniform.DepthEightFinish
+public import Uniform.LongBound
+
+@[expose] public section
 
 namespace Uniform
 

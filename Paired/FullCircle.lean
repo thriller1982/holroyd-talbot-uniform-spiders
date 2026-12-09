@@ -1,4 +1,8 @@
-import Paired.Bound
+module
+
+public import Paired.Bound
+
+@[expose] public section
 
 namespace PairSeat
 namespace Circle

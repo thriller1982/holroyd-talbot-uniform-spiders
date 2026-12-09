@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.CentrePhase
+public import Uniform.CentrePhase
+
+@[expose] public section
 
 namespace Uniform.CentreWeights
 open PairSeat

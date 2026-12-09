@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.Model
-import Uniform.Capacity
+public import Uniform.Model
+public import Uniform.Capacity
+
+@[expose] public section
 
 namespace Uniform.DepthEight
 

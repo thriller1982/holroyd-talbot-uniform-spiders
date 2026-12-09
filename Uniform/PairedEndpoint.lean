@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Paired.FullBound
-import Uniform.PathCounting
+public import Paired.FullBound
+public import Uniform.PathCounting
+
+@[expose] public section
 
 namespace Uniform.PairedEndpoint
 open PairSeat
@@ -61,8 +65,8 @@ theorem pure_not_b {A : Config m} (hp : Pure A) (i : Fin m) : A.arm i ≠ .b := 
   have hi : i ∈ select (indices m) (fun j => (A.arm j).shape = .middle) :=
     mem_select.mpr ⟨mem_indices i, by simp [h,Arm.shape]⟩
   have e := hp.2
-  rw [Profile, count_length, List.length_eq_zero] at e
-  rw [e] at hi
+  rw [Profile, count_length] at e
+  rw [PairSeat.list_nil_of_length_zero e] at hi
   cases hi
 
 theorem complement_endpoint {A : Config m} (hp : Pure A) (v : PairSeat.Vertex m)

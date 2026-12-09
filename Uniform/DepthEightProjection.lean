@@ -1,7 +1,11 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.DepthEightJoint
-import Uniform.TraceFibre
-import Uniform.PathCounting
+public import Uniform.DepthEightJoint
+public import Uniform.TraceFibre
+public import Uniform.PathCounting
+
+@[expose] public section
 
 namespace Uniform.DepthEightProjection
 

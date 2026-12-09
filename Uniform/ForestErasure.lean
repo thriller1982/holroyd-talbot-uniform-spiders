@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.ErasurePath
+public import Uniform.ErasurePath
+
+@[expose] public section
 
 namespace Uniform.ForestErasure
 

@@ -1,13 +1,4 @@
-.release-work/
-.verify-*/
 .lake/
+.local/
 *.olean
 *.ilean
-*.aux
-*.out
-*.log
-*.toc
-*.synctex.gz
-paper/.build-*/
-paper/.render*/
-__pycache__/

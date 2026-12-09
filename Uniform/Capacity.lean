@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Paired.Counting
+public import Paired.Counting
+
+@[expose] public section
 
 namespace Uniform.Capacity
 

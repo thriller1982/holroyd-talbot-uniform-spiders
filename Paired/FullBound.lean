@@ -1,4 +1,8 @@
-import Paired.FullCircle
+module
+
+public import Paired.FullCircle
+
+@[expose] public section
 
 namespace PairSeat
 open Config Circle

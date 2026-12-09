@@ -1,8 +1,18 @@
+module
+
 /- Paired-seat lemmas adapted from holroyd-talbot-depth3 (MIT), thriller1982.
    These auxiliary labels are not vertices of the depth-four spider. -/
-import Init
+public import Init
+
+@[expose] public section
 
 namespace PairSeat
+
+/-- A list of length zero is empty. -/
+theorem list_nil_of_length_zero {xs : List α} (h : xs.length = 0) : xs = [] := by
+  cases xs with
+  | nil => rfl
+  | cons a xs => simp at h
 
 /-- A duplicate-free enumeration of the individual arms. -/
 def indices : (n : Nat) → List (Fin n)

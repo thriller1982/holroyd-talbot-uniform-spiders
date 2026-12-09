@@ -1,5 +1,9 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.Rank
+public import Uniform.Rank
+
+@[expose] public section
 
 namespace Uniform
 open PairSeat

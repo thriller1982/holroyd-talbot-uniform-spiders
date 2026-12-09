@@ -1,4 +1,8 @@
-import Uniform.Compression
+module
+
+public import Uniform.Compression
+
+@[expose] public section
 
 namespace Uniform
 open PairSeat

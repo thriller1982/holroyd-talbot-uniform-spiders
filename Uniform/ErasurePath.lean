@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.PairedEndpoint
-import Uniform.Erasure
+public import Uniform.PairedEndpoint
+public import Uniform.Erasure
+
+@[expose] public section
 
 namespace Uniform.ErasurePath
 

@@ -1,9 +1,13 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.Compression
-import Uniform.Boundary
-import Uniform.PairedEndpoint
-import Uniform.CentreWeights
-import Uniform.SpiderForest
+public import Uniform.Compression
+public import Uniform.Boundary
+public import Uniform.PairedEndpoint
+public import Uniform.CentreWeights
+public import Uniform.SpiderForest
+
+@[expose] public section
 
 namespace Uniform.ShortArms
 open PairSeat

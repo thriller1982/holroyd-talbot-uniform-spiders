@@ -1,6 +1,10 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.TraceFibre
-import Uniform.PathCounting
+public import Uniform.TraceFibre
+public import Uniform.PathCounting
+
+@[expose] public section
 
 namespace Uniform.CentrePhase
 open PairSeat

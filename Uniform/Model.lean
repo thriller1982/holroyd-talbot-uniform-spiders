@@ -1,9 +1,13 @@
+module
+
 /-
 SPDX-License-Identifier: MIT
 Uniform spider graph, with one common centre and m arms of ell edges.
 The arm indices have depth k + 1, so k = 0 is adjacent to the centre.
 -/
-import Paired.Enumeration
+public import Paired.Enumeration
+
+@[expose] public section
 
 namespace Uniform
 

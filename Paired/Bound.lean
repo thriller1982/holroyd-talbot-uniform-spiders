@@ -1,4 +1,8 @@
-import Paired.OrbitCounting
+module
+
+public import Paired.OrbitCounting
+
+@[expose] public section
 
 namespace PairSeat
 

@@ -1,9 +1,13 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.CentrePacking
-import Uniform.ForestBudgets
-import Uniform.ForestErasure
-import Uniform.SpiderForest
-import Uniform.Boundary
+public import Uniform.CentrePacking
+public import Uniform.ForestBudgets
+public import Uniform.ForestErasure
+public import Uniform.SpiderForest
+public import Uniform.Boundary
+
+@[expose] public section
 
 namespace Uniform.LongBound
 

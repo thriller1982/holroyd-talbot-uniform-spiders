@@ -1,7 +1,11 @@
+module
+
 /- SPDX-License-Identifier: MIT -/
-import Uniform.CentrePhase
-import Uniform.CentreWeights
-import Uniform.Arithmetic
+public import Uniform.CentrePhase
+public import Uniform.CentreWeights
+public import Uniform.Arithmetic
+
+@[expose] public section
 
 namespace Uniform.CentrePacking
 

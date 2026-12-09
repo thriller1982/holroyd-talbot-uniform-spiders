@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "The Holroyd–Talbot star bound for spiders with equal arm lengths"
-  description: "Spiders with arbitrarily many equal arms of any positive edge length, at the complete non-strict rank interval, for every leaf."
+  description: "Let S be a spider with m ≥ 1 arms of the same positive edge length, and let μ(S) be the minimum cardinality of an inclusion-maximal independent set in S. For every integer r with 1 ≤ r ≤ ⌊μ(S)/2⌋, every pairwise intersecting family of independent r-sets in S has cardinality at most that of the complete star at any leaf of S. This star consists of all independent r-sets containing that leaf and attains the bound."
   authors:
     - name: "thriller1982"
       github: "thriller1982"

@@ -55,11 +55,11 @@ theorem nodup_indices (n : Nat) : (indices n).Nodup := by
       obtain ⟨j, _, he⟩ := List.mem_map.mp h
       have hv := congrArg Fin.val he
       change j.val + 1 = 0 at hv
-      omega
+      exact Nat.noConfusion hv
     · exact nodup_map_on Fin.succ ih (fun a _ b _ h => Fin.ext (by
         have hv := congrArg Fin.val h
         change a.val + 1 = b.val + 1 at hv
-        omega))
+        exact Nat.succ.inj hv))
 
 def total (xs : List α) (weight : α → Nat) : Nat :=
   (xs.map weight).sum

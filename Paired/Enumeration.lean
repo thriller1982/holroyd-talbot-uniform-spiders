@@ -77,15 +77,16 @@ def Listing.bool : Listing Bool where
   nodup := by decide
   full := by intro b; cases b <;> decide
 
-def Listing.functions (A : Listing α) : (n : Nat) → Listing (Fin n → α)
-  | 0 => {
-      items := [fun x => Fin.elim0 x]
+def Listing.functions (A : Listing α) (n : Nat) : Listing (Fin n → α) :=
+  Nat.rec (motive := fun n => Listing (Fin n → α))
+    { items := [fun x => Fin.elim0 x]
       nodup := by simp
       full := fun f => List.mem_cons.mpr (.inl (funext fun x => Fin.elim0 x)) }
-  | n + 1 => (A.prod (A.functions n)).image
+    (fun n old => (A.prod old).image
       (fun p => Fin.cases p.1 p.2) (fun f => (f 0, fun j => f j.succ))
-      (fun (a, f) => by simp)
-      (fun f => funext (Fin.cases (by simp) (fun i => by simp)))
+      (fun p => Prod.ext (by simp) (funext (fun j => by simp)))
+      (fun f => funext (Fin.cases (by simp) (fun i => by simp))))
+    n
 
 noncomputable def Listing.subtype (A : Listing α) (p : α → Prop) : Listing {a // p a} where
   items := (select A.items p).attach.map (fun a => ⟨a.val, (mem_select.mp a.property).2⟩)

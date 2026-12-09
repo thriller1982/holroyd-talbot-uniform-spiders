@@ -293,7 +293,7 @@ theorem candidate_avoids {on : Bool} {occupied forbidden : List (Site m)} {x y :
     x ≠ y ∧ x ∉ forbidden ∧ ∀ z ∈ occupied, x ≠ z ∧ ¬ Edge (vertex z) (vertex x) := by
   have hn := (mem_select.mp hx).2
   unfold blocked at hn
-  refine ⟨fun h => hn (List.mem_append.mpr (.inr (h.symm ▸ List.mem_cons_self y forbidden))), ?_, ?_⟩
+  refine ⟨fun h => hn (List.mem_append.mpr (.inr (h.symm ▸ (List.mem_cons_self : y ∈ y :: forbidden)))), ?_, ?_⟩
   · intro hm
     exact hn (List.mem_append.mpr (.inr (.tail _ hm)))
   · intro z hz
@@ -391,7 +391,7 @@ theorem rename_preserves {occ : List (Site m)} (hn : occ.Nodup)
     (hind : ∀ x ∈ occ, ∀ z ∈ occ, ¬ Edge (vertex x) (vertex z)) :
     (occ.map rename).Nodup ∧ (occ.map rename).length = occ.length ∧
       (∀ x ∈ occ.map rename, ∀ z ∈ occ.map rename, ¬ Edge (vertex x) (vertex z)) := by
-  refine ⟨nodup_map_on _ hn (fun _ _ _ _ => rename_injective), List.length_map _ _, ?_⟩
+  refine ⟨nodup_map_on _ hn (fun _ _ _ _ => rename_injective), (by simp), ?_⟩
   intro x hx z hz
   obtain ⟨x0,hx0,hxe⟩ := List.mem_map.mp hx
   obtain ⟨z0,hz0,hze⟩ := List.mem_map.mp hz

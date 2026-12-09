@@ -68,7 +68,7 @@ private theorem twoLabel_eq : (maskedLabel true : Bool → Vertex m 2 → Option
   funext b x
   cases x <;> simp [maskedLabel,twoLabel]
 
-private def twoLeaf (i : Fin m) : Vertex m 2 := leaf i (by decide)
+def twoLeaf (i : Fin m) : Vertex m 2 := leaf i (by decide)
 
 private theorem twoLeaf_inj {i j : Fin m} (h : twoLeaf i = twoLeaf j) : i = j := by
   cases h

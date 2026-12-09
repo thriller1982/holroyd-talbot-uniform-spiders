@@ -237,7 +237,7 @@ private theorem total_layer_mono (xs : List (Config m)) (hn : xs.Nodup)
     rw [← hY, total_perm hp f, total_perm hp g]
     exact H
 
-private noncomputable def cut (m : Nat) (p : Nat → Prop) : List (Config m) :=
+noncomputable def cut (m : Nat) (p : Nat → Prop) : List (Config m) :=
   select (Config.listing m).items (fun A => Pure A ∧ p (seats A))
 
 private theorem mem_cut {p : Nat → Prop} {A : Config m} :
@@ -802,14 +802,15 @@ private theorem embed_permitted {m n : Nat} (hn : 4 ≤ n) (A : Config m)
 private noncomputable def extendRemainder {m n : Nat} (hn : 4 ≤ n) (A : Config m)
     (S : Set (Remainder m n A)) : Set (ForestSite m n) := by
   classical
-  exact fun x => decide (fixedEndpoint A x ∨ Has (push (embedRemainder hn A) S) x)
+  exact fun x => @decide (fixedEndpoint A x ∨ Has (push (embedRemainder hn A) S) x) (Classical.propDecidable _)
 
 private theorem has_extend {m n : Nat} (hn : 4 ≤ n) (A : Config m)
     (S : Set (Remainder m n A)) (x : ForestSite m n) :
     Has (extendRemainder hn A S) x ↔ fixedEndpoint A x ∨
       Has (push (embedRemainder hn A) S) x := by
   classical
-  simp [extendRemainder,Has]
+  unfold extendRemainder Has
+  exact @decide_eq_true_iff _ (Classical.propDecidable _)
 
 private theorem extendRemainder_card {m n : Nat} (hn : 4 ≤ n) (A : Config m)
     (S : Set (Remainder m n A)) :

@@ -124,11 +124,11 @@ theorem SpiderAutomorphism.star_congr (R : SpiderAutomorphism m ell) (v : Vertex
   rw [R.pullback_card, R.pullback_independent]
   rfl
 
-private def linearPos {ell : Nat} : Vertex 1 ell → Fin (ell+1)
+def linearPos {ell : Nat} : Vertex 1 ell → Fin (ell+1)
   | .centre => 0
   | .arm _ k => k.succ
 
-private def linearVertex {ell : Nat} (k : Fin (ell+1)) : Vertex 1 ell :=
+def linearVertex {ell : Nat} (k : Fin (ell+1)) : Vertex 1 ell :=
   Fin.cases .centre (Vertex.arm 0) k
 
 private theorem linearPos_vertex {ell : Nat} (k : Fin (ell+1)) :
@@ -163,7 +163,7 @@ private theorem linearPos_edge {ell : Nat} (u v : Vertex 1 ell) :
     simp only [he, true_and]
     omega
 
-private def mirror (k : Fin (ell+1)) : Fin (ell+1) := ⟨ell-k.val, by omega⟩
+def mirror (k : Fin (ell+1)) : Fin (ell+1) := ⟨ell-k.val, by omega⟩
 
 private theorem mirror_involutive (k : Fin (ell+1)) : mirror (mirror k) = k := by
   apply Fin.ext
@@ -174,8 +174,8 @@ private theorem mirror_involutive (k : Fin (ell+1)) : mirror (mirror k) = k := b
 def singleArmReversal (ell : Nat) : SpiderAutomorphism 1 ell where
   f v := linearVertex (mirror (linearPos v))
   inv v := linearVertex (mirror (linearPos v))
-  left v := by dsimp; rw [linearPos_vertex, mirror_involutive, linearVertex_pos]
-  right v := by dsimp; rw [linearPos_vertex, mirror_involutive, linearVertex_pos]
+  left v := by rw [linearPos_vertex, mirror_involutive, linearVertex_pos]
+  right v := by rw [linearPos_vertex, mirror_involutive, linearVertex_pos]
   edge_iff u v := by
     rw [linearPos_edge, linearPos_edge u v, linearPos_vertex, linearPos_vertex]
     change ell - (linearPos u).val + 1 = ell - (linearPos v).val ∨

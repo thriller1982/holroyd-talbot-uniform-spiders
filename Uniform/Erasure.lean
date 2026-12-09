@@ -619,11 +619,7 @@ theorem exchange_from_completed_objects (V : Listing β) (objects targets : List
       mem_select.mpr ⟨hsub a ha, he⟩
     refine ⟨he ▸ hg a ha, ?_⟩
     rw [completionWeight, count_length]
-    have h := length_le_of_subset (by simp : [a].Nodup)
-      (fun c hc => by
-        have hca : c = a := by simpa using hc
-        exact hca.symm ▸ hm)
-    simpa using h
+    exact List.length_pos_of_mem hm
 
 /-- The completion count after erasing labels is the sum of the old
     completion counts over exactly the traces having that erased image. -/

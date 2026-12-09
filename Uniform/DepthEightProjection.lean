@@ -545,7 +545,7 @@ theorem remove_interiors {r : Nat} (hr : 2 ≤ r) (range : 2 * r ≤ 3 * m)
           intro hN
           have hm := mem_remaining.mpr ⟨hI,hN⟩
           rw [he] at hm
-          exact List.not_mem_nil x hm
+          exact List.not_mem_nil hm
         subst H
         exact ⟨F,hF,Nat.le_refl _⟩
       · obtain ⟨y,hy,least⟩ := exists_least_int (remaining H) he (fun x => (x.2.val : Int))

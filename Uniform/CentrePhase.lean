@@ -52,7 +52,8 @@ theorem armsOf_off_card {A : VertexSet m ell} (hc : A .centre = false) :
     count (.centre :: (CountingPair (indices m) (indices ell)).map position) (Has A)
   change _ = indicator (Has A .centre) + total ((CountingPair (indices m) (indices ell)).map position) (fun v => indicator (Has A v))
   rw [total_map]
-  simp [Has, hc, armsOf, PathCounting.Has, indicator, count]
+  rw [show indicator (Has A .centre) = 0 by simp [Has, hc, indicator], Nat.zero_add]
+  rfl
 
 /-- Count actual noncentral replacement vertices after excluding the bad neighbor’s
     visible labels. The budget for that exclusion is supplied as a vertex list. -/

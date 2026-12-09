@@ -343,7 +343,7 @@ noncomputable def push (f : V → W) (a : Set V) : Set W :=
 
 theorem has_push {f : V → W} {a : Set V} {y : W} :
     Has (push f a) y ↔ ∃ x, Has a x ∧ f x = y := by
-  simp [push,Has]
+  exact @decide_eq_true_iff _ (Classical.propDecidable _)
 
 theorem push_injective {f : V → W} (inj : ∀ a b, f a = f b → a = b)
     {a b : Set V} (he : push f a = push f b) : a = b := by
@@ -501,9 +501,8 @@ theorem count_indices_initial (n t : Nat) :
 theorem pathVertices_length (m n : Nat) (w : Fin m → Nat)
     (bound : ∀ i, w i ≤ n) :
     (pathVertices m n w).items.length = total (indices m) w := by
-  change ((select (CountingPair (indices m) (indices n))
-    (fun p => p.2.val < w p.1)).attach.map _).length = _
-  rw [List.length_map, List.length_attach, ← count_length]
+  simp only [pathVertices, Listing.subtype, List.length_map, List.length_attach, ← count_length]
+  change count (CountingPair (indices m) (indices n)) (fun p => p.2.val < w p.1) = _
   unfold count
   rw [total_countingPair]
   apply total_congr_on

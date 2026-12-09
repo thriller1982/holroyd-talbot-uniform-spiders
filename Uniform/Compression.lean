@@ -273,7 +273,7 @@ theorem first_shift_project (i : Fin m) (h : 2 ≤ ell) (r : Nat)
         (movedTrace (GraphTrace label) (fun C => Has C .centre) (second i h) (first i h)) A B := by
   dsimp only
   refine ⟨Erasure.shift_nodup hF (fun A B _ _ he => exchange_injective _ _ he),
-    List.length_map _ _, Erasure.shift_valid hR (fun A hm he => exchange_to_first i h (hR A hm) he.1 he.2), ?_⟩
+    (by simp [Erasure.shift]), Erasure.shift_valid hR (fun A hm he => exchange_to_first i h (hR A hm) he.1 he.2), ?_⟩
   apply shift_movedTrace_intersects (second_ne_first i h) hMeet
   · intro A _
     rw [protected_trace hb]
@@ -301,7 +301,7 @@ theorem leaf_shift_project (i : Fin m) (h : 2 ≤ ell) (r : Nat)
         (movedTrace (GraphTrace label) (fun _ => False) (beforeLeaf i h) (leaf i (by omega))) A B := by
   dsimp only
   refine ⟨Erasure.shift_nodup hF (fun A B _ _ he => exchange_injective _ _ he),
-    List.length_map _ _, Erasure.shift_valid hR (fun A hm he => exchange_to_leaf i h (hR A hm) he), ?_⟩
+    (by simp [Erasure.shift]), Erasure.shift_valid hR (fun A hm he => exchange_to_leaf i h (hR A hm) he), ?_⟩
   apply shift_movedTrace_intersects (beforeLeaf_ne_leaf i h) hMeet
   · intro A _
     rw [protected_trace hb]
@@ -799,7 +799,7 @@ theorem first_phaseLabel_eq (h : 3 ≤ ell) (hideNeighbor : Bool)
         ((masked_protected_second h hideNeighbor hh i c (.arm i k)).mpr (by rw [hEq]; rfl))
         (fun j hji => arm_ne_other hji.symm _ _) (fun j hji => arm_ne_other hji _ _)
       have ha1 : ¬ (hideNeighbor = true ∧ (1 : Nat) = ell - 2) := by simpa [hk] using ha
-      simpa [standardLabel,ha1,hk] using hhit
+      cases c <;> simpa [standardLabel,ha1,hk] using hhit
     · rw [phaseLabel_unchanged]
       · simp [standardLabel,maskedLabel,hk]
       · intro j _ he

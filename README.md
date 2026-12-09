@@ -4,6 +4,8 @@
 
 [English article](paper/paper-en.pdf) · [中文论文](paper/paper-zh.pdf)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24990006.svg)](https://doi.org/10.5281/zenodo.24990006) · [Release v1.0.0](https://github.com/thriller1982/holroyd-talbot-uniform-spiders/releases/tag/v1.0.0)
+
 ## Scope
 
 Let `T(m, ell)` consist of `m ≥ 1` paths of the same edge length `ell ≥ 1`, sharing just their initial vertex. Let `mu(T)` be the minimum size of a maximal independent set. For the entire non-strict range `1 ≤ r ≤ floor(mu(T)/2)`, every intersecting family of independent `r`-sets has size at most the star at **any fixed leaf**. That star is itself an intersecting family and is a largest vertex star. In the one-arm case the centre is also a leaf; at length one the permissible interval is empty.
